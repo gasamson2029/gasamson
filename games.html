@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Games</title>
+        <style>
+        body{
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+        #menu{
+            background-color: black;
+            padding: 20px 0;
+            color: wheat;
+            font-size: 20px;
+            font-family: "SUSE Mono", system-ui;
+            font-style: normal;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px solid #00c3ff;
+            box-shadow: 0 4px 20px #00c3ff;
+            position: relative;
+            overflow: hidden;
+        }        
+        #menu::before {
+            content: '';
+            position: absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background: linear-gradient(90deg, transparent, #00c3ff, transparent);
+            opacity:0.3;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .current{
+            color:#00c3ff;
+            box-shadow:0 0 10px #00c3ff;
+        }
+        a{
+            text-decoration:none;
+            color:white;
+        }
+        .headers{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:40px;
+        }
+        .headers a {
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 15px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+        .headers a:hover {
+            border-color: #00c3ff;
+            box-shadow: 0 0 15px #00c3ff;
+            transform: scale(1.05);
+            color: #00c3ff;
+            text-shadow: 0 0 10px #00c3ff;
+        }
+        .sigma{
+            display:grid;
+            gap: 60px;
+            grid-auto-flow: row;
+            width: 1200px;
+            margin: 40px auto;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-radius:10px;
+        }
+        .roblox{
+            grid-column:1/2;
+            grid-row:1/2;
+            height: 200px;
+            background-image:url('https://image.api.playstation.com/vulcan/ap/rnd/202504/1706/4cc02203db88b29b535c26b8296c89f983eaf48d67462e1d.png?w=440');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position:relative;
+        }
+        .roblox::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1a1a1ab3, #2d2d2db3);
+            border-radius: 15px;
+        }
+        .roblox img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px white) drop-shadow(0 0 16px white);
+        }
+        .roblox img:hover{
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+        .pkmn{
+            grid-column:2/3;
+            grid-row:1/2;
+            height: 200px;
+            background: url('https://images.squarespace-cdn.com/content/v1/613ef8a0a3de987d28d14431/1662051124297-VAO30XSO47Z7HPVSYSEV/Pokemon_SV_Worldmap.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .pkmn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1a1a1ab3, #2d2d2db3);
+            border-radius: 15px;
+        }
+        .pkmn img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 16px #ffd700);
+        }
+        .pkmn img:hover{
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+        .valo{
+            grid-column:3/4;
+            grid-row:1/2;
+            height: 200px;
+            background: url('https://static.wikia.nocookie.net/valorant/images/e/e7/Loading_Screen_Ascent.png/revision/latest?cb=20200607180020');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .valo::before{
+            content:'';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1a1a1ab3, #2d2d2db3);
+            border-radius: 15px;
+        }
+        .valo img{
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px #f01a3e) drop-shadow(0 0 16px #f01a3e);
+        }
+        .valo img:hover{
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+        .robloxy{
+            grid-column:1/2;
+            grid-row:2/3;
+            height: 400px;
+        }
+        .pkmny{
+            grid-column:2/3;
+            grid-row:2/3;
+            height: 400px;
+        }
+        .valoy{
+            grid-column:3/4;
+            grid-row:2/3;
+            height: 400px;
+        }
+
+        .roblox,.robloxy,.pkmn,.pkmny,.valo,.valoy{
+            display: flex;
+            align-items:center;
+            justify-content:center;
+            border-radius: 15px;
+            overflow:hidden;
+            color: white;
+            font-family: "SUSE Mono", system-ui;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 15px #00c3ff;
+            border: 3px solid #00c3ff;
+        }
+        
+        .robloxy h2, .pkmny h2, .valoy h2 {
+            font-size: 18px;
+            line-height: 1.6;
+            font-weight: 400;
+            text-align: left;
+            max-width: 100%;
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));
+            border-radius: 10px;
+            border-left: 4px solid #00c3ff;
+        }
+        
+        .robloxy h2 strong, .pkmny h2 strong, .valoy h2 strong {
+            color: #00c3ff;
+            font-weight: 600;
+            text-shadow: 0 0 10px #00c3ff;
+        }
+
+        .roblox:hover{
+            transform: scale(1.05);
+            border: 5px solid white;
+            box-shadow: 0 0 20px white;
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+        .roblox:hover ~ .robloxy{
+            border: 5px solid white;
+            box-shadow: 0 0 20px white;
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+
+        .pkmn:hover{
+            transform: scale(1.05);
+            border: 5px solid #ffd700;
+            box-shadow: 0 0 20px #ffd700;
+            transition: all 0.4s ease;
+        }
+        .pkmn:hover ~ .pkmny{
+            border: 5px solid #ffd700;
+            box-shadow: 0 0 20px #ffd700;
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+
+        .valo:hover{
+            transform: scale(1.05);
+            border: 5px solid #ff4757;
+            box-shadow: 0 0 20px #ff4757;
+            transition: all 0.4s ease;
+        }
+        .valo:hover ~ .valoy{
+            border: 5px solid #ff4757;
+            box-shadow: 0 0 20px #ff4757;
+            transform: scale(1.05);
+            transition: all 0.4s ease;
+        }
+        .epunda-slab{
+            font-family: "Epunda Slab", serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+        .roboto-slab{
+            font-family: "Roboto Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .cabin-sketch-regular{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+         }
+        .cabin-sketch-bold{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }         
+        .suse-mono{
+            font-family: "SUSE Mono", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }  
+        .caveat{
+            font-family: "Caveat", cursive;
+            font-weight: 500;
+            font-style: normal;
+        }
+        .chelsea-market-regular {
+            font-family: "Chelsea Market", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        </style>
+    </head>
+
+    <body>
+    <div id="menu">    
+            <div class="headers">
+    <p>
+        <a href="index.html">Home</a>
+        <a href="music.html">Music Taste</a>
+        <a href="games.html" class="current">Games</a>
+        <a href="collections.html">Collections</a>
+        <a href="aboutme.html">About the Author</a>
+    </p>
+        </div>
+    </div>
+    <div class="sigma">
+        <div class="roblox">
+            <img src="https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/4X/0/e/e/0eeeb19633422b1241f4306419a0f15f39d58de9.png" alt="Roblox logo">
+        </div>
+        <div class="robloxy">
+            <h2><strong>Roblox</strong> is a game with a lot of different "mini" games in it. When playing with my friends this is my go to game since it can give so many experiences.
+                In here my favorites include <strong>Rivals</strong> (FPS shooter), <strong>Arsenal</strong> (FPS shooter), <strong>VB Legends</strong> ("Sports"), etc..</h2>
+        </div>
+        <div class="pkmn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/2560px-International_Pok%C3%A9mon_logo.svg.png" alt="Pokemon Logo">
+        </div>
+        <div class="pkmny">
+            <h2><strong>Pokemon</strong> is an open-world(?) monster catching game. I can't explain it well, but it is a really good game that I play a lot.
+            I love the uniqueness and diversity among all the Pokemon and my favorite Pokemon is <strong>Alolan Ninetales</strong>.
+            </h2>
+        </div>
+        <div class="valo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/2560px-Valorant_logo_-_pink_color_version.svg.png" alt="Valorant Logo">
+        </div>
+        <div class="valoy">
+            <h2><strong>Valorant</strong> is a 5v5 FPS game wherein you can play as different characters with different abilities. The goal of the game is
+                to plant a <strong>spike</strong> (bomb) and defend it, or defuse the spike. I love this game so much since I personally love the game mechanics
+                 and I just love FPS shooters, even if I'm bad. And also, my main agent/character here is either <strong>Brimstone</strong> or <strong>Omen</strong>.
+            </h2>
+        </div>
+    </div>
+
+
+    </body>
+
+</html>

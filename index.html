@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Home</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Caveat:wght@400..700&family=Chelsea+Market&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Roboto+Slab:wght@100..900&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+        <style>
+        body{
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+        #menu{
+            background-color: black;
+            padding: 20px 0;
+            color: wheat;
+            font-size: 20px;
+            font-family: "SUSE Mono", system-ui;
+            font-style: normal;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px solid white;
+            box-shadow: 0 4px 20px white;
+            position: relative;
+            overflow: hidden;
+        }        
+        #menu::before {
+            content: '';
+            position: absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            opacity:0.3;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        img {
+            display: block;
+            margin: 0 auto;
+            justify-content: center;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .current{
+            color:white;
+            box-shadow:0 0 10px white;
+            filter: drop-shadow(0 0 3px white) drop-shadow(0 0 16px white);
+        }
+        a{
+            text-decoration:none;
+            color:white;
+        }
+        .headers{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:40px;
+        }
+        .headers a {
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 15px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+        .headers a:hover {
+            border-color: white;
+            box-shadow: 0 0 15px white;
+            transform: scale(1.05);
+            color: white;
+            text-shadow: 0 0 10px white;
+        }
+        .ayokona{
+            display: grid;
+            grid-auto-rows: 250px;
+            grid-auto-flow: dense;
+            gap: 20px;
+            width: 1200px;
+            margin: 40px auto;
+            grid-template-columns: repeat(3, 1fr);
+            border-radius:10px;
+        }
+        .aboutme{
+            grid-column:1/3;
+            grid-row:1/3;
+            text-align:center;
+            color:gold;
+            border: 3px solid gold;
+            box-shadow: 0 5px 20px gold;
+            font-family: "Chelsea Market", system-ui;
+        }
+        .aboutme h1{
+            filter: drop-shadow(0 0 3px white) drop-shadow(0 0 16px white);
+        }
+        .games{
+            grid-column:3/4;
+            grid-row:1/3;
+            border: 3px solid #00c3ff;
+            box-shadow: 0 5px 20px #00c3ff;
+        }
+        .collections{
+            grid-column:1/2;
+            grid-row:3/4;
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        .music{
+            grid-column:2/4;
+            grid-row:3/4;
+            border: 3px solid #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .aboutme:hover{
+            transform: scale(1.05);
+            border: 3px solid gold;
+        }
+        .games:hover{
+            transform: scale(1.05);
+            border: 3px solid #00c3ff;
+        }
+        .collections:hover{
+            transform: scale(1.05);
+            border: 3px solid #ff0000;
+        }
+        .music:hover{
+            transform: scale(1.05);
+            border: 3px solid #00ff88;
+        }
+        .aboutme,.games,.collections,.music{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            overflow:hidden;
+            transition: all 0.7s ease;
+        }
+        .epunda-slab{
+            font-family: "Epunda Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .roboto-slab{
+            font-family: "Roboto Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .cabin-sketch-regular{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+         }
+        .cabin-sketch-bold{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }         
+        .suse-mono{
+            font-family: "SUSE Mono", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }  
+        .caveat{
+            font-family: "Caveat", cursive;
+            font-weight: 500;
+            font-style: normal;
+        }
+        .chelsea-market-regular {
+            font-family: "Chelsea Market", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+        </style>
+    </head>
+
+    <body>
+    <div id="menu">    
+            <div class="headers">
+    <p>
+        <a href="index.html" class="current">Home</a>
+        <a href="music.html">Music Taste</a>
+        <a href="games.html">Games</a>
+        <a href="collections.html">Collections</a>
+        <a href="aboutme.html">About the Author</a>
+    </p>
+            </div>
+    </div>
+<div class="ayokona">
+        <div class="aboutme">
+            <a href="aboutme.html">
+                <h1>Hello! Welcome to my website!<br>This website is based on the hobbies of a student named Gab from Samat.</h1>
+            </a>
+        </div>
+        <div class="games">
+            <a href="games.html">
+                <img src="https://www.shutterstock.com/shutterstock/videos/1079846777/thumb/12.jpg?ip=x480" alt="game controller">
+            </a>
+        </div>
+        <div class="collections">
+            <a href="collections.html">
+                <img src="https://i.ibb.co/Hfnt78y8/Black-Pink-Grunge-Coming-Soon-Instagram-Post-Photoroom.png" alt="hirono">
+            </a>
+        </div>
+        <div class="music">
+            <a href="music.html">
+                <img src="https://i.pinimg.com/originals/ab/04/74/ab047407148e53e2c3ad0761af494925.jpg" alt="spotify logo">
+            </a>
+        </div>
+    </div>
+
+    </body>
+
+</html>

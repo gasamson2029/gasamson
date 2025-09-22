@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Music Taste</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Caveat:wght@400..700&family=Chelsea+Market&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Roboto+Slab:wght@100..900&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+        <style>
+        body{
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+        #menu{
+            background-color: black;
+            padding: 20px;
+            color: wheat;
+            font-size: 20px;
+            font-family: "SUSE Mono", system-ui;
+            font-style: normal;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px solid #00ff88;
+            box-shadow: 0 4px 20px #00ff88;
+            position: relative;
+            overflow: hidden;
+        }        
+        #menu::before {
+            content: '';
+            position: absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            opacity:0.3;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .current{
+            color:#00ff88;
+            box-shadow:0 0 10px #00ff88;
+            filter: drop-shadow(0 0 3px #00ff88) drop-shadow(0 0 16px #00ff88);
+        }
+        a{
+            text-decoration:none;
+            color:white;
+        }
+        .headers{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:40px;
+        }
+        .headers a {
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 15px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+        .headers a:hover {
+            border-color: #00ff88;
+            box-shadow: 0 0 15px #00ff88;
+            transform: scale(1.05);
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+        .sigma{
+            display:grid;
+            gap: 60px;
+            grid-auto-rows: auto;
+            grid-auto-flow: row;
+            width: 1200px;
+            margin: 40px auto;
+            grid-template-columns: 1fr 2fr;
+            border-radius:10px;
+        }
+        .coj, .esbi{
+            grid-column:1/2;
+            width: 100%;
+            height: 200px;
+            transition: all 0.7s ease;
+        }
+        .bini, .maki{
+            grid-column:3/4;
+            width: 100%;
+            height: 200px;
+            transition: all 0.7s ease;
+        }
+        .cojy, .esbiy{
+            grid-column:2/4;
+            width: 100%;
+            min-height: 200px;
+        }
+        .biniy, .makiy{
+            grid-column:1/3;
+            width: 100%;
+            min-height: 200px;
+        }
+        .coj,.cojy,.bini,.biniy,.esbi,.esbiy,.maki,.makiy{
+            display: flex;
+            align-items:center;
+            justify-content:center;
+            border-radius: 15px;
+            overflow:hidden;
+            color: white;
+            font-family: "SUSE Mono", system-ui;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            box-shadow: 0 4px 15px #00ff88;
+            border: 3px solid #00ff88;
+        }
+        .coj img,.bini img,.esbi img,.maki img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+        .coj a, .bini a, .esbi a, .maki a{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .coj:hover{
+            transform: scale(1.05);
+            border: 5px solid #00ffc3;
+            box-shadow: 0 0 20px #00ffc3;
+        }
+        .cojy:hover{
+            transform: scale(1.05);
+            border: 5px solid #00ffc3;
+            box-shadow: 0 0 20px #00ffc3;
+            transition:all 0.4s ease;
+        }
+        .bini:hover{
+            transform: scale(1.05);
+            border: 5px solid #ff00d9;
+            box-shadow: 0 0 20px #ff00d9;
+        }
+        .biniy:hover{
+            transform: scale(1.05);
+            border: 5px solid #ff00d9;
+            box-shadow: 0 0 20px #ff00d9;
+            transition:all 0.4s ease;
+        }
+        .esbi:hover{
+            transform: scale(1.05);
+            border: 5px solid #ffb663;
+            box-shadow: 0 0 20px #ffb663;
+        }
+        .esbiy:hover{
+            transform: scale(1.05);
+            border: 5px solid #ffb663;
+            box-shadow: 0 0 20px #ffb663;
+            transition:all 0.4s ease;
+        }
+        .maki:hover{
+            transform: scale(1.05);
+            border: 5px solid #5c00ad;
+            box-shadow: 0 0 20px #5c00ad;
+        }
+        .makiy:hover{
+            transform: scale(1.05);
+            border: 5px solid #5c00ad;
+            box-shadow: 0 0 20px #5c00ad;
+            transition:all 0.4s ease;
+        }
+        .epunda-slab{
+            font-family: "Epunda Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .roboto-slab{
+            font-family: "Roboto Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .cabin-sketch-regular{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+         }
+        .cabin-sketch-bold{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }         
+        .suse-mono{
+            font-family: "SUSE Mono", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }  
+        .caveat{
+            font-family: "Caveat", cursive;
+            font-weight: 500;
+            font-style: normal;
+        }
+        .chelsea-market-regular {
+            font-family: "Chelsea Market", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+        </style>
+    </head>
+
+    <body>
+    <div id="menu">    
+            <div class="headers">
+                <p>
+                    <a href="index.html">Home</a>
+                    <a href="music.html" class="current">Music Taste</a>
+                    <a href="games.html">Games</a>
+                    <a href="collections.html">Collections</a>
+                    <a href="aboutme.html">About the Author</a>
+                </p>
+            </div>
+    </div>
+    <div class="sigma">
+        <div class="coj"><a href="https://open.spotify.com/track/66tKd60oZUTAK0PdmXJl09?si=40847a71c292439a">
+            <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEUXJm%2F1L4ETi4AXwVSA2qDTqodXABd4PPF73qwuDZpRnMcv5yVhQQYRunaj37lhim6YCciSIFOkwZQ0lHYH6EqsDOCsgcXHfNgSuxH7%2B5t4Vs9ItXFlrGJe1PboQDQNRWHk6NK9xeV%2Bb0b4F1hNtJY3fqfBekoIduXvYzggEI6TQ9PvdZtsRaVp%2BsrR6G%2Fm%2BIX%2BQFd%2BQqvvpy9fLuaUe%2BAUlMbi7X6Qedxrv%2Be%2F%2FG0F9vQp9FLJyVLnIfdhccLATyY%2FbdJZlBpWJzVUrpnWKFWae5L4UQh%2BAzFKv6v9VaSb3VxnwNYeLsmCvAsUHo%2Bp7N%2BtLny9ldzz8Y5rwtEg1xzcXlCc7ZFU3Mj7h9mysdVNsyvOgItwebNDrhn63E%2F5CQcMoH9KGlAhjOoP50aEbKQsipPWUijcO%2FLwQv1yGfIa%2BJVpaupCaoqD6ZcoCpi5YS%2BEV1U1ERRKpGoU7OwEMJdWxoBrpahznxikdqKizLb5PJ44GzPn%2FfxfT1ShV9adnL4zin%2Bvdow%2BVBm5EzbFI5fLuE43IXrq8e%2BQ%2BuYjdOyinFd0frYh5oGWyKO%2F1gVpi1avCQXO&allow_caching=true&sz=w1599-h764-rw" alt="Spotify Code of Bukod-Tangi by Cup of Joe">
+        </a>
+        </div>
+        <div class="cojy">
+            <h2>
+                <strong>Cup of Joe - Bukod-Tangi</strong><br><br>
+                An indie and jazzy favorite of mine from Cup of Joe. This song's message is about you being unique and it reminds us to not be afraid to show our true selves.<br>
+            </h2>
+        </div>
+        
+        <div class="biniy">
+            <h2>
+                <strong>BINI - I Feel Good</strong><br><br>
+                A feel-good and bubbly song from "The Nation's Girl Group", BINI. This song always knows how to put me in a good mood
+            </h2>
+        </div>
+        
+        <div class="bini"><a href="https://open.spotify.com/track/4ugPBlOXJtKOkOxQRQpUVE?si=bcc7349a19ae4aaf">
+            <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEW0gkDs20aDAnG4jf8VW1qFlVeDziIgZldiYJg%2F4M7BEs1mGE4evfjPlZ01gjmIzdCErwIvo00nPRqP%2F4MjGnSVEPtLvFfkk%2BjcFwN5VIStnZj%2FdbghJbuMrOqBzLWEIi1XUrc5HLjJeVNqiMYgTunhGWWeuMCsOO6zSr2KxTwocceACBCrA5pj3RAaHpCmFbrdeHe9gXhuVkebe%2Fh%2Ftbezf79BpedxwJXQCcy5td4SDDLy74eyuX639UG96pGPWMzqLCt3iC5C6FNpcFExU56JtDAx1iqUXeP3q%2Bu7uwkBuNyJWCmH8%2BBhUOOnv1O0x1MsGZXst53m5LlBBVb%2F1luNzDD7jZjyBCy7KsGVFU0R0FfKz4rZ2hOStNV0hD%2Bthug769%2FfkUnAwdASQ68WhgRzX18bNHlT0hgEWj3ffJRCvqBBRa4WfxJyjGUHejncUWNtpP3NtTJA4FzZzweFVzAAkqZbz%2F3QQg2l5JAQCjmAzkFIELexIR5aqqAvfmL0dtQzOTCrEzTo4%2BVM6mXL1CKzFq0xSSyZ59OzgtadhoHfNwFRbkSGxlX1qJuQG6MnsWFiD78WZw%3D%3D&allow_caching=true&sz=w1599-h764-rw" alt="Spotify Code of I Feel Good by BINI">
+        </a>
+        </div>
+
+        <div class="esbi"><a href="https://open.spotify.com/track/0pjhHUx21NsPuSCH0H3lW6?si=49cf2a2fc12e4583">
+            <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEW6EiVXHhhKXl8z023VAp1ZX1PpXhEyjM%2BlmtEFeidA1tR0og3p0hijQ61bXAAG5yyA1U2dy57jUljt%2FuUDmGlerXvb7VoYrskMtk1kUn3RGwIQSiTaAcs9ZusOWMAULZGr3%2FjCjr6LH1%2BTmST%2Bt7vq0x8WyOw6c46MXJHShkzYD2N6jLagWoFgSMweKOBLl1gTh6qUJNPiPZmwOul8wLS9pDxMVQor3quuD0vYV1GviYmfv1OoWBrvviXrtyjxm7SkHCAVRKdA0fJ9ljLGX1NkgB%2Fk2ZTOzfI5gQ6%2F1ALDDGGf3lVMxMdDtYA748nqgmIcmAk1Ts0hwQ2ziljBuJHHx10PF%2F2jolHTWPBcv5QSjft2CFNoqsrSTFv7Sb2U93C5wSMMT7n7uv%2FqkqdQPqnRruIYOF57m313zSgnyyeBD3Z%2FX965WAohhnyh7OHppeucDxQd%2FVB8f9%2FYNrOSA7P0craqp1igoGZLAq57KDHZuTmZ5RbngbI6icgv1671fmgGatxsKT1rpVkY%2F0%2B6pXEAkL3GqgObtdsJQXE8hTkOV%2FNeyK2LKt30gdoAGg1atb3Kg06r&allow_caching=true&sz=w1599-h764-rw" alt="Spotify Code of DAM(Extended Ver.) by SB19">
+        </a>
+        </div>
+        <div class="esbiy">
+            <h2>
+                <strong>SB19 - DAM (Extended Ver.)</strong><br><br>
+                A powerful and dynamic track from the "Kings of PPOP", SB19. This song features everything, from rap parts, high notes, and low notes. This extended version showcases the dance break..
+            </h2>
+        </div>
+
+        <div class="makiy">
+            <h2>
+                <strong>Maki - INDIGO (with you)</strong><br><br>
+                A dreamy song from Maki's newest album, KOLORCOASTER. Maki is known for making themed songs, like an EP about questions, and now, an album about colrs.
+            </h2>
+        </div>
+            <div class="maki"><a href="https://open.spotify.com/track/1X9BHY12mpgKejetEtMYrx?si=26a1206451604b46">
+                <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEVxiqZX3S0eVSElUYzLQ39Wh%2F1w%2Bu52Lk%2F5XERsEP%2FSPT5IaaP%2FVkGkNNEMZ7GYLTw6xNX5WZr2ifcpwlXCSxgR35IsZDQ0S7lzD%2BL4HGM283vlCuELVGPxGvi%2FGPzw4BAoGFdFmAgega7woo85dqxERH4OH0U%2F6W9wd4UltL7rIBKJD0w9HZ0DGbFQ641TJRlesffyk2SJWnVUHTpJ4%2F8xbOYL7LDHnpUphuPlvfLy9KjuXRnYBOs1%2FJnfyUwsi6yVQJe5rMpdWK9m80RwAKAHUpWCv8Mqkkipu2GLOZtaSBr4Uw1D1tznf3uOi1kI1hj8t%2BOBnPRDXBi6cpoUuxDjZ0q5%2BQc%2FencouX6lyOyolaMwdug3gmVK9mzl65Bwr%2FhugUGdQIKgq%2F0tT22JPgZRBlpFeVw3VvpbSR12NlNNsLBiLuIfsZp8hTUoGZvbKepx72TR04qkTa3jvgt%2BT1mmMtlQ5rgLgDOgCEIlqV%2FrYQHXMRTQXlpADY7TAsGPiBQFeASJk%2BV27yCT5uAKyN48npxImLt76key%2BuZ8Eu05Xo0zzK1%2FAQGpokrsSCX8TkhaOVnJ&allow_caching=true&sz=w1599-h764-rw" alt="Spotify Code of INDIGO(with you) by Maki">
+            </a>
+            </div>
+    
+    
+    
+    </div>
+    </body>
+
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>About The Author</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Caveat:wght@400..700&family=Chelsea+Market&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Roboto+Slab:wght@100..900&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+        <style>
+        body{
+            background-color: black;
+            margin: 0;
+            padding: 0;
+        }
+        #menu{
+            background-color: black;
+            padding: 20px 0;
+            color: wheat;
+            font-size: 20px;
+            font-family: "SUSE Mono", system-ui;
+            font-style: normal;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 3px solid gold;
+            box-shadow: 0 4px 20px gold;
+            position: relative;
+            overflow: hidden;
+        }        
+        #menu::before {
+            content: '';
+            position: absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background: linear-gradient(90deg, transparent, gold, transparent);
+            opacity:0.3;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .current{
+            color:gold;
+            box-shadow:0 0 10px gold;
+            filter: drop-shadow(0 0 3px gold) drop-shadow(0 0 16px gold);
+        }
+        a{
+            text-decoration:none;
+            color:white;
+        }
+        .headers{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:40px;
+        }
+        .headers a {
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 15px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+        .headers a:hover {
+            border-color: gold;
+            box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            color: gold;
+            text-shadow: 0 0 10px gold;
+        }
+        .sigma{
+            display:grid;
+            gap: 60px;
+            grid-auto-flow: row;
+            width: 1200px;
+            margin: 40px auto;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-radius:10px;
+        }
+        .pic{
+            grid-column:1/2;
+            width: 100%;
+            height: 700px;
+            border-radius:10px;
+        }
+        .pic img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+        .aboutme{
+            grid-column:2/4;
+            width:100%;
+            font-family: "Caveat", system-ui;
+            color:white;
+        }
+
+
+        .epunda-slab{
+            font-family: "Epunda Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .roboto-slab{
+            font-family: "Roboto Slab", serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .cabin-sketch-regular{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+         }
+        .cabin-sketch-bold{
+            font-family: "Cabin Sketch", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }         
+        .suse-mono{
+            font-family: "SUSE Mono", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }  
+        .caveat{
+            font-family: "Caveat", cursive;
+            font-weight: 500;
+            font-style: normal;
+        }
+        .chelsea-market-regular {
+            font-family: "Chelsea Market", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
+    </head>
+
+    <body>
+        <div id="menu">    
+                <div class="headers">
+        <p>
+            <a href="index.html">Home</a>
+            <a href="music.html">Music Taste</a>
+            <a href="games.html">Games</a>
+            <a href="collections.html">Collections</a>
+            <a href="aboutme.html"  class="current">About the Author</a>
+        </p>
+                </div>
+        </div>
+        <div class="sigma">
+            <div class="pic">
+                <img src="https://i.ibb.co/MkBXQ5Pz/download-3.png" alt="me">
+            </div>
+            <div class="aboutme">
+                <h2><br><br><br><br>Hello! I am Gabriel A. Samson of 9-Samat. This website was made to show off my hobbies and interests. For music, as you can see, I love OPM, it's practically in my blood.
+                    As for games, my favorites include Valorant, Roblox, and Pokemon, but you already saw it from the past page. Lastly, for collections, I LOVE Hironos and i think I collected
+                    more than I think 30. Well, that's been me, thank you so much for reading my website. 
+                </h2>
+            </div>
+        
+        </div>
+    
+    </body>
+    </html>
